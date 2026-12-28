@@ -355,9 +355,9 @@ function valHTML(c,key,type){
   else if(type==='attach'){
     const list = Array.isArray(c.attachments) ? c.attachments : [];
     if(!list.length) return `<dd class="blank">—</dd>`;
-    return `<dd><div class="att-view">${list.map(a=>{ const k=attKind(a);
+    return `<dd><div class="att-view" data-pics="${esc(c.customer||'')}">${list.map(a=>{ const k=attKind(a);
       if(k==='audio') return `<div class="att-audio"><span>${attIcon(a)} ${esc(a.name)} <span class="guide">${fmtSize(a.size)}</span></span><audio controls preload="none" data-att="${esc(a.path)}"></audio><a data-att="${esc(a.path)}" href="#" target="_blank" rel="noopener" class="guide">파일 받기</a></div>`;
-      if(k==='image') return `<a class="att-img" data-att="${esc(a.path)}" href="#" target="_blank" rel="noopener"><img data-att="${esc(a.path)}" alt="${esc(a.name)}"></a>`;
+      if(k==='image') return `<a data-pic class="att-img" data-att="${esc(a.path)}" href="#" target="_blank" rel="noopener"><img data-att="${esc(a.path)}" alt="${esc(a.name)}"></a>`;
       return `<a class="att-file" data-att="${esc(a.path)}" href="#" target="_blank" rel="noopener">${attIcon(a)} ${esc(a.name)} <span class="guide">${fmtSize(a.size)}</span></a>`;
     }).join('')}</div></dd>`;
   }
@@ -487,9 +487,9 @@ async function renderDoc(){
       </div>
       ${escalationHTML(c, lv, canW)}
       ${secs}
-      <section class="sec"><h2><i>8.</i>사고 현장 증빙</h2><p class="guide">사진을 누르면 원본이 새 탭에서 열립니다.</p>
-        <div class="photos">
-          ${photos.map(p=>`<div class="photo"><a href="${esc(S.photoUrls[p]||'#')}" target="_blank" rel="noopener"><img data-photo="${esc(p)}" ${S.photoUrls[p]?`src="${esc(S.photoUrls[p])}"`:''} alt="현장 사진" loading="lazy"></a>${canW?`<button data-rmphoto="${esc(p)}">빼기</button>`:''}</div>`).join('')}
+      <section class="sec"><h2><i>8.</i>사고 현장 증빙</h2><p class="guide">사진을 누르면 크게 보며 옆으로 넘길 수 있습니다.</p>
+        <div class="photos" data-pics="${esc(c.customer||'')}">
+          ${photos.map(p=>`<div class="photo"><a data-pic href="${esc(S.photoUrls[p]||'#')}" target="_blank" rel="noopener"><img data-photo="${esc(p)}" ${S.photoUrls[p]?`src="${esc(S.photoUrls[p])}"`:''} alt="현장 사진" loading="lazy"></a>${canW?`<button data-rmphoto="${esc(p)}">빼기</button>`:''}</div>`).join('')}
           ${canW?`<label class="dropzone" for="photo-in">${S.busy?'올리는 중…':'+ 사진 추가<br>(여러 장 선택 가능)'}</label><input id="photo-in" type="file" accept="image/*" multiple hidden>`:''}
           ${!photos.length && !(canW)?'<p class="guide">첨부된 사진이 없습니다.</p>':''}
         </div>
